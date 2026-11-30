@@ -1802,6 +1802,14 @@ img {
     font-size: 1.5rem;
 
     color: var(--primary-dark);
+
+    background: transparent;
+
+    border: none;
+
+    padding: 4px;
+
+    line-height: 1;
 }
 
 
@@ -1809,30 +1817,26 @@ img {
    RESPONSIVE DESIGN
    ========================================= */
 
-@media (max-width: 1000px) {
+@media (max-width: 1240px) {
 
     nav {
         padding: 0 5%;
     }
 
-    section {
-        padding: 80px 5%;
+    nav ul {
+        gap: 16px;
     }
 
-    .project-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .achievement-grid {
-        grid-template-columns: repeat(2, 1fr);
+    nav ul li a {
+        font-size: 0.88rem;
     }
 }
 
-
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
 
     nav {
         height: 65px;
+        padding: 0 5%;
     }
 
     nav ul {
@@ -1869,6 +1873,21 @@ img {
     .menu-toggle {
         display: block;
     }
+
+    section {
+        padding: 80px 5%;
+    }
+
+    .project-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .achievement-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
 
     .hero {
         min-height: 90vh;
@@ -1987,4 +2006,204 @@ nav ul li a.active {
 
 nav ul li a.active::after {
     width: 100%;
+}
+
+
+/* =========================================
+   CERTIFICATIONS, LEADERSHIP, VOLUNTEERING & HACKATHONS
+   ========================================= */
+
+.certifications {
+    background: var(--surface);
+}
+
+.leadership {
+    background: var(--bg);
+}
+
+.volunteering {
+    background: var(--surface);
+}
+
+.hackathons {
+    background: var(--bg);
+}
+
+.certifications-grid,
+.activities-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    max-width: 1050px;
+}
+
+.cert-card,
+.activity-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 26px 28px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(20px);
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.cert-card {
+    background: var(--bg);
+}
+
+.activity-card {
+    background: var(--surface);
+}
+
+.volunteering .activity-card {
+    background: var(--bg);
+}
+
+.hackathon-card {
+    background: var(--surface);
+}
+
+.cert-card.show,
+.activity-card.show {
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+        opacity 0.6s ease,
+        transform 0.6s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.cert-card::before,
+.activity-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--primary);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s ease;
+}
+
+.hackathon-card::before {
+    background: var(--accent);
+}
+
+.cert-card:hover::before,
+.activity-card:hover::before {
+    transform: scaleX(1);
+}
+
+.cert-card:hover,
+.activity-card:hover {
+    transform: translateY(-5px);
+    border-color: #c8d2c8;
+    box-shadow: var(--shadow);
+}
+
+.hackathon-card:hover {
+    border-color: #d6c3ac;
+}
+
+.cert-top,
+.activity-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.cert-number {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-light);
+    letter-spacing: 1px;
+}
+
+.cert-issuer,
+.activity-role {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--primary-dark);
+    background: var(--primary-light);
+    padding: 5px 9px;
+    border-radius: 5px;
+}
+
+.hackathon-card .activity-role {
+    background: #eee5d9;
+    color: #80603e;
+}
+
+body.dark-mode .hackathon-card .activity-role {
+    background: #3b3025;
+    color: #d2a06b;
+}
+
+body.dark-mode .hackathon-card:hover {
+    border-color: #695743;
+}
+
+.cert-card h3,
+.activity-card h3 {
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+    line-height: 1.4;
+    color: var(--text);
+}
+
+.cert-card p,
+.activity-desc {
+    color: var(--text-light);
+    font-size: 0.88rem;
+    line-height: 1.7;
+}
+
+.activity-points {
+    margin-top: 12px;
+    padding-left: 18px;
+    color: var(--text-light);
+    font-size: 0.85rem;
+    line-height: 1.65;
+}
+
+.activity-points li + li {
+    margin-top: 4px;
+}
+
+.activity-org {
+    color: var(--primary-dark);
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+body.dark-mode .activity-org {
+    color: var(--primary);
+}
+
+@media (max-width: 800px) {
+    .certifications-grid,
+    .activities-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 550px) {
+    .cert-card,
+    .activity-card {
+        padding: 23px;
+    }
 }

@@ -105,7 +105,7 @@ document.querySelectorAll('a[href^="#"]').forEach(link => {
    ========================================= */
 
 const animatedElements = document.querySelectorAll(
-    ".project-card, .achievement, .timeline-item, .about-info div, .skill"
+    ".project-card, .achievement, .timeline-item, .about-info div, .skill, .cert-card, .activity-card"
 );
 
 const observer = new IntersectionObserver(
